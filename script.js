@@ -25,4 +25,30 @@ document.addEventListener('DOMContentLoaded', () => {
         `
         productList.appendChild(productDiv)
     })
+
+    productList.addEventListener('click',(e) => {
+        if (e.target.tagName === "BUTTON") {
+            const productId = e.target.getAttribute("data-id")
+            const product = products.find((p) => {
+                p.id  === productId
+            })
+            addToCart(product)
+        }
+    })
+
+    function addToCart (product) {
+        cart.push(product)
+    }
+
+    function renderCart(){
+        cartItems.innerText = ""
+        let totalPrice = 0
+
+        if (cart.length > 0) {
+            emptyCartMessage.classList.add("hidden")
+            emptyCartMessage.classList.remove("hidden")
+        } else {
+            emptyCartMessage.classList.remove("hidden")
+        }
+    }
 })
